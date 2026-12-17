@@ -10,3 +10,9 @@ node_modules/
 
 .DS_Store
 gpu_env/ 
+
+# workspace scaffold
+.env
+.env.*
+!.env.example
+*.swp
