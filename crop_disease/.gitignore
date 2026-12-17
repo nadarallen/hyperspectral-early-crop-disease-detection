@@ -12,3 +12,10 @@ __pycache__/
 *.pyc
 venv/
 .env
+*.log
+*.dll
+pip_*
+stdout.txt
+stderr.txt
+run_log*
+error_log*

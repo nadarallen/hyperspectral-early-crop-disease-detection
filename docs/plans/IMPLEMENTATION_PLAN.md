@@ -8,7 +8,7 @@ Same as EduGraph: fetch upstream, fast-forward only, report conflicts, never for
 
 ## H1 — Repo hygiene (CP)
 Owned: crop_disease/*.log, crop_disease/*.txt (logs only, NOT models/classification_report.txt), crop_disease/zlibwapi.dll, crop_disease/.gitignore, requirements.txt, README.md
-- [ ] Remove committed logs, pip output, stdout/stderr dumps and the Windows DLL; ignore them.
+- [x] Remove committed logs, pip output, stdout/stderr dumps and the Windows DLL; ignore them.
 - [ ] Create requirements.txt from the imports actually used (numpy, scipy, scikit-learn, tensorflow …), with pinned versions.
 - [ ] README: setup and how to run main.py / fast_main.py.
 
