@@ -196,66 +196,40 @@ based on confidence scores.
 
 ## Requirements
 
-Python 3.10+
-
-TensorFlow 2.11
-
-NumPy
-
-SciPy
-
-scikit-learn
-
-scikit-image
-
-Matplotlib
-
-Seaborn
-
-spectral library
-
-CUDA (optional for GPU)
-
----
+* Python 3.10
+* CUDA GPU support is optional
+* Hyperspectral data under `crop_disease/data/raw/`
 
 ## Installation
 
-Clone repository
-
-git clone https://github.com/your-username/hyperspectral-disease-detection.git
-
-cd hyperspectral-disease-detection
-
-Create virtual environment
-
-python -m venv gpu_env
-
-Activate environment
-
-Windows:
-gpu_env\Scripts\activate
-
-Mac/Linux:
-source gpu_env/bin/activate
-
-Install dependencies
-
-pip install tensorflow numpy scipy scikit-learn scikit-image matplotlib seaborn spectral
-
----
+```bash
+git clone https://github.com/nadarallen/hyperspectral-early-crop-disease-detection.git
+cd hyperspectral-early-crop-disease-detection
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
 ## Run Pipeline
 
-python main.py
+From the repository root, run the standard pipeline:
 
-Pipeline automatically executes:
+```bash
+cd crop_disease
+python3 main.py
+```
 
-1. Data loading
-2. PCA preprocessing
-3. Patch extraction
-4. Model training
-5. Evaluation
-6. Disease map generation
+Run the optimized pipeline instead:
+
+```bash
+cd crop_disease
+python3 fast_main.py
+```
+
+The pipelines load or prepare data from `crop_disease/data/`, train or load the
+saved model, and write outputs under `crop_disease/results/` and
+`crop_disease/models/`.
 
 ---
 

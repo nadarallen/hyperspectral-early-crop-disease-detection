@@ -10,7 +10,7 @@ Same as EduGraph: fetch upstream, fast-forward only, report conflicts, never for
 Owned: crop_disease/*.log, crop_disease/*.txt (logs only, NOT models/classification_report.txt), crop_disease/zlibwapi.dll, crop_disease/.gitignore, requirements.txt, README.md
 - [x] Remove committed logs, pip output, stdout/stderr dumps and the Windows DLL; ignore them.
 - [x] Create requirements.txt from the imports actually used (numpy, scipy, scikit-learn, tensorflow …), with pinned versions.
-- [ ] README: setup and how to run main.py / fast_main.py.
+- [x] README: setup and how to run main.py / fast_main.py.
 
 ## H2 — Refactor and tests (AG, high) — after H1 merged
 Owned: crop_disease/**/*.py, tests/**
