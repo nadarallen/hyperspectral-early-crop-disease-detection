@@ -11,6 +11,19 @@ The system processes raw ENVI `.hdr` spectral cubes and classifies each pixel in
 
 ---
 
+# Project Context and My Role
+
+This is a team college major project. This repository is a fork of [Gauravch-dev/hyperspectral-early-crop-disease-detection](https://github.com/Gauravch-dev/hyperspectral-early-crop-disease-detection), where the original code and commit history live. Credit for the project belongs to the whole team.
+
+**My role (Allen Nadar):**
+
+* **Data cleaning:** preparing the raw hyperspectral data for training. The cleaning steps live in `crop_disease/preprocessing/` (`load_data.py`, `noise_removal.py`, `patch_extractor.py`).
+* **Training the convolutional layers:** training the 3D and 2D convolutional layers of the HybridSN model in `crop_disease/models/hybridsn_model.py`.
+
+**Result:** the model reaches 92.8% validation accuracy across the Healthy, Stressed and Diseased classes (see `crop_disease/models/classification_report.txt`, `confusion_matrix.png` and `training_curves.png`).
+
+---
+
 # Project Overview
 
 Traditional RGB crop monitoring fails to detect early-stage disease because visible symptoms appear only after significant plant damage.
@@ -222,9 +235,9 @@ CUDA (optional for GPU)
 
 Clone repository
 
-git clone https://github.com/your-username/hyperspectral-disease-detection.git
+git clone https://github.com/nadarallen/hyperspectral-early-crop-disease-detection.git
 
-cd hyperspectral-disease-detection
+cd hyperspectral-early-crop-disease-detection/crop_disease
 
 Create virtual environment
 
