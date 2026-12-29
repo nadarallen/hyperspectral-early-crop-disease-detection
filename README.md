@@ -24,6 +24,49 @@ This is a team college major project. This repository is a fork of [Gauravch-dev
 
 ---
 
+# Results in Pictures
+
+| Which pixels were classified correctly | Training |
+|---|---|
+| ![Confusion matrix for the three classes, with most pixels on the diagonal](crop_disease/models/confusion_matrix.png) | ![Accuracy and loss over 19 epochs for training and validation data](crop_disease/models/training_curves.png) |
+
+Classes: 0 = Healthy, 1 = Stressed, 2 = Diseased. The small notes in the picture titles are reading hints that the script always prints, not findings. Training accuracy keeps rising while validation accuracy moves between about 88 and 93 %, so the model fits the training rows better than new ones.
+
+---
+
+# How It Works
+
+A normal photo stores three colours per pixel. A hyperspectral camera stores hundreds of narrow colour bands, many of them invisible to us. A sick plant changes some of those bands before a person can see anything. The model learns those changes.
+
+```mermaid
+flowchart LR
+    Cube["Hyperspectral<br/>image"] --> Signals["Raw spectrum<br/>+ how it changes"]
+    Signals --> PCA["Keep the 90 most<br/>useful values"]
+    PCA --> Patch["Cut a 7×7 patch<br/>around each pixel"]
+    Patch --> Net["HybridSN<br/>neural network"]
+    Net --> Class["Healthy, Stressed<br/>or Diseased"]
+    Class --> Map["Map of the field"]
+    Map --> Box["Boxes around<br/>affected areas"]
+```
+
+1. **Load.** The image and the labels are read from ENVI files into one table of pixels.
+2. **Describe each pixel.** Besides the raw spectrum, the first and second derivative are used: how fast the curve rises or falls. PCA reduces each of the three to 30 values.
+3. **Add the surroundings.** The network sees a 7×7 patch, so it knows a pixel's neighbours too.
+4. **Train and test on different rows.** The top 80 % of the image is for training, the bottom 20 % for testing.
+5. **Classify.** 3D layers look at colour and shape together, 2D layers refine the shape, and the last layer gives a probability for each class.
+6. **Show.** The classes are drawn as a map, and larger stressed or diseased areas get a box, graded by how confident the model is.
+
+| Part | What it does | Code |
+|---|---|---|
+| Preprocessing | Loading, derivatives, PCA, patches | `crop_disease/preprocessing/` |
+| Model | HybridSN, training, evaluation pictures | `crop_disease/models/` |
+| Region detection | Finds and grades stressed or diseased areas | `crop_disease/object_classification/` |
+| Pipeline | Runs all steps in order | `crop_disease/main.py` |
+
+> **Known limits:** the class labels come from a nitrogen-level map, not from a plant doctor's diagnosis. The 20 % test rows were also used to pick the best model, so the result on completely new fields may be lower. The dataset, the trained model and the `crop_disease/results/` scripts are not in this repository, so `main.py` does not run from a fresh clone.
+
+---
+
 # Project Overview
 
 Traditional RGB crop monitoring fails to detect early-stage disease because visible symptoms appear only after significant plant damage.
